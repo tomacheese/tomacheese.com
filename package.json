@@ -38,8 +38,8 @@
     "vue-router": "5.5.3"
   },
   "devDependencies": {
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@nuxt/eslint-config": "1.17.0",
     "@nuxt/fonts": "1.2.1",
     "@nuxt/test-utils": "4.4.0",
