@@ -16,4 +16,8 @@ jobs:
     name: Node CI
     uses: book000/templates/.github/workflows/reusable-nodejs-ci-pnpm.yml@master
     with:
+      # depcheck を無効化している理由:
+      # Nuxt の依存 (nuxt、vue、@nuxt/ui など) は自動インポートや nuxt.config.ts 経由で使われるため、
+      # depcheck が未使用と誤検知する。`~/` エイリアスや scss 内の参照も missing と誤検知する。
+      # ignores にほぼ全依存を列挙することになり、検査として意味を成さない。
       disabled-jobs: depcheck
