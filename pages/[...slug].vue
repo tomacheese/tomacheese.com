@@ -70,7 +70,7 @@ if (error.value || !article.value) {
 
 // SEO
 useSeoMeta({
-  title: `${article.value.title} - Tomachi Site`,
+  title: article.value.title,
   description:
     article.value.description || `${article.value.title}についてのページ`,
   ogTitle: article.value.title,

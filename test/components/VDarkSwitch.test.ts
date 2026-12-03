@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { computed, reactive, ref, watchEffect } from 'vue'
 import { mount } from '@vue/test-utils'
 import VDarkSwitch from '~/components/VDarkSwitch.vue'
 
@@ -99,5 +100,61 @@ describe('VDarkSwitch', () => {
     await button.trigger('click')
 
     expect(wrapper.exists()).toBe(true)
+  })
+})
+
+describe('VDarkSwitch のテーマ切り替え', () => {
+  const flags = globalThis as { __TEST_NUXT_CLIENT__?: boolean }
+
+  function mountWithColorMode(value: 'light' | 'dark') {
+    const colorMode = reactive({ value, preference: value })
+    vi.stubGlobal('useColorMode', () => colorMode)
+    vi.stubGlobal('ref', ref)
+    vi.stubGlobal('computed', computed)
+    vi.stubGlobal('watchEffect', watchEffect)
+    flags.__TEST_NUXT_CLIENT__ = true
+    const wrapper = mount(VDarkSwitch, {
+      global: { stubs: { Icon: IconStub } },
+    })
+    return { wrapper, colorMode }
+  }
+
+  afterEach(() => {
+    flags.__TEST_NUXT_CLIENT__ = undefined
+    document.documentElement.classList.remove('dark-theme')
+  })
+
+  it('ライトモードではダークモードへの切り替えを示し、クリックで preference を dark にする', async () => {
+    const { wrapper, colorMode } = mountWithColorMode('light')
+
+    expect(wrapper.get('button').attributes('title')).toBe(
+      'ダークモードに切り替え',
+    )
+    expect(wrapper.get('.mock-icon').attributes('data-name')).toBe(
+      'mdi:white-balance-sunny',
+    )
+    expect(document.documentElement.classList.contains('dark-theme')).toBe(
+      false,
+    )
+
+    await wrapper.get('button').trigger('click')
+
+    expect(colorMode.preference).toBe('dark')
+  })
+
+  it('ダークモードではライトモードへの切り替えを示し、html に dark-theme を付け、クリックで preference を light にする', async () => {
+    const { wrapper, colorMode } = mountWithColorMode('dark')
+
+    expect(wrapper.get('button').attributes('title')).toBe(
+      'ライトモードに切り替え',
+    )
+    expect(wrapper.get('.mock-icon').attributes('data-name')).toBe(
+      'mdi:moon-waning-crescent',
+    )
+    expect(document.documentElement.classList.contains('dark-theme')).toBe(true)
+
+    await wrapper.get('button').trigger('click')
+
+    expect(colorMode.preference).toBe('light')
   })
 })
