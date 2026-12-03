@@ -148,7 +148,7 @@ if (error.value || !devicesData.value) {
 
 // SEO
 useSeoMeta({
-  title: `${devicesData.value.title} - Tomachi Site`,
+  title: devicesData.value.title,
   description: 'Tomachiが所有・使用しているデバイス一覧と購入履歴',
   ogTitle: devicesData.value.title,
   ogDescription: 'Tomachiが所有・使用しているデバイス一覧と購入履歴',

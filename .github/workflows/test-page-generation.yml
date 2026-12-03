@@ -211,6 +211,39 @@ jobs:
 
           echo "✅ All pages contain expected titles"
 
+      - name: Test title suffix and CSP meta in all pages
+        run: |
+          pages=$(find .output/public -name index.html -not -path '*/_nuxt/*')
+          if [ -z "$pages" ]; then
+            echo "❌ No generated pages found"
+            exit 1
+          fi
+
+          failed=0
+          for file in $pages; do
+            title=$(grep -o '<title>[^<]*</title>' "$file" | head -1)
+            count=$(printf '%s' "$title" | grep -o 'Tomachi Site' | wc -l)
+            if [ "$count" -ne 1 ]; then
+              echo "❌ $file: 'Tomachi Site' appears $count times in title: $title"
+              failed=1
+            fi
+
+            if ! grep -q 'http-equiv="Content-Security-Policy"' "$file"; then
+              echo "❌ $file: CSP meta tag is missing"
+              failed=1
+            fi
+
+            if grep -q 'frame-ancestors' "$file"; then
+              echo "❌ $file: frame-ancestors is ignored in a meta CSP"
+              failed=1
+            fi
+          done
+
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
+          echo "✅ All pages have a single title suffix and a CSP meta tag"
+
       - name: Debug build output (on failure)
         if: failure()
         run: |

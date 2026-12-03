@@ -1,15 +1,15 @@
 import { logger } from './utils/logger'
 
-// セキュリティ強化のための Content Security Policy
+// GitHub Pages ではレスポンスヘッダーを設定できないため meta タグで出力する。
+// meta では frame-ancestors は無効なので含めない。
 const CSP_POLICY =
   [
     "default-src 'self'",
     "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
     "font-src 'self' fonts.gstatic.com",
-    "img-src 'self' data:",
-    "script-src 'self' 'unsafe-inline' www.googletagmanager.com",
-    "connect-src 'self' www.google-analytics.com",
-    "frame-ancestors 'none'",
+    "img-src 'self' data: https://images.microcms-assets.io",
+    "script-src 'self' 'unsafe-inline'",
+    "connect-src 'self' https://api.iconify.design",
   ].join('; ') + ';'
 
 interface RuntimeConfig {
@@ -35,7 +35,6 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@nuxt/fonts',
     '@vueuse/nuxt',
-    'nuxt-gtag',
   ],
 
   devtools: { enabled: true },
@@ -51,6 +50,8 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { 'http-equiv': 'Content-Security-Policy', content: CSP_POLICY },
+        { name: 'referrer', content: 'strict-origin-when-cross-origin' },
         { name: 'apple-mobile-web-app-title', content: 'Tomachi Site' },
         { name: 'application-name', content: 'Tomachi Site' },
         { name: 'msapplication-TileColor', content: '#f0fecd' },
@@ -103,10 +104,6 @@ export default defineNuxtConfig({
   },
 
   css: ['~/assets/styles/main.scss'],
-
-  gtag: {
-    id: 'UA-117159378-1',
-  },
 
   content: {
   },
@@ -193,17 +190,6 @@ export default defineNuxtConfig({
     },
     cloudflare: {
       // プリセットでの未定義参照を防ぐため cloudflare 設定を空で初期化する
-    },
-    routeRules: {
-      '/**': {
-        headers: {
-          'Content-Security-Policy': CSP_POLICY,
-          'X-Frame-Options': 'DENY',
-          'X-Content-Type-Options': 'nosniff',
-          'Referrer-Policy': 'strict-origin-when-cross-origin',
-          'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
-        },
-      },
     },
   },
 

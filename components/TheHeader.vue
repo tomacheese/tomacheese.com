@@ -33,13 +33,24 @@
         </div>
 
         <!-- モバイルメニューボタン -->
-        <button class="mobile-menu-btn" @click="toggleMobileMenu">
-          <Icon :name="mobileMenuOpen ? 'mdi:close' : 'mdi:menu'" size="24" />
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          :aria-label="mobileMenuOpen ? 'メニューを閉じる' : 'メニューを開く'"
+          :aria-expanded="mobileMenuOpen"
+          aria-controls="mobile-menu"
+          @click="toggleMobileMenu"
+        >
+          <Icon
+            :name="mobileMenuOpen ? 'mdi:close' : 'mdi:menu'"
+            size="24"
+            aria-hidden="true"
+          />
         </button>
       </nav>
 
       <!-- モバイルメニュー -->
-      <div v-if="mobileMenuOpen" class="mobile-menu">
+      <div v-if="mobileMenuOpen" id="mobile-menu" class="mobile-menu">
         <template v-for="item in items" :key="item.title">
           <NuxtLink
             v-if="!item.to.startsWith('http')"
