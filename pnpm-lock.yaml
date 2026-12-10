@@ -183,7 +183,7 @@ settings:
 
 overrides:
   '@eslint/plugin-kit': 0.7.3
-  glob@>=13.0.5 <=14.0.5: 15.0.0
+  glob@>=13.0.5 <=14.0.5: 15.0.2
   minimatch@>=10.0.0 <=11.0.7: 11.0.10
 
 importers:
@@ -4056,8 +4056,8 @@ packages:
     resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
     engines: {node: 18 || 20 || >=22}
 
-  glob@15.0.0:
-    resolution: {integrity: sha512-tiRK5MxAsWTadBLU7T3r2hanLM785BdqH9cfQ9wSTQNU+yULR5gTNiHjB1jpp88qIbX1U+rdrCUXhNv9A2G91g==}
+  glob@15.0.2:
+    resolution: {integrity: sha512-/1BMdVXr0J+N1dQKcx8Nj7gHaJxXNAGwlqzrXigELQiILxcVpA40s7UhFB42DBafzHnqOZTPJ955/Gf308xKjA==}
     engines: {node: 20 || >=22}
 
   global-directory@5.0.0:
@@ -10963,7 +10963,7 @@ snapshots:
       minipass: 7.1.3
       path-scurry: 3.0.3
 
-  glob@15.0.0:
+  glob@15.0.2:
     dependencies:
       minimatch: 11.0.10
       path-scurry: 4.1.0
@@ -11414,7 +11414,7 @@ snapshots:
     dependencies:
       config-chain: 1.1.13
       editorconfig: 3.0.2
-      glob: 15.0.0
+      glob: 15.0.2
       js-cookie: 3.0.8
       nopt: 10.0.1
 
