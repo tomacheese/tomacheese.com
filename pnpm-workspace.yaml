@@ -9,6 +9,6 @@ allowBuilds:
 overrides:
   "@eslint/plugin-kit": 0.7.3
   # GHSA-3g3m-2fjr-6pw4 (glob の AbortSignal 迂回) の対象範囲だけを修正版へ上げる
-  "glob@>=13.0.5 <=14.0.5": 15.0.2
+  "glob@>=13.0.5 <=14.0.5": 15.0.3
   # GHSA-g3hv-75wg-m249 (minimatch の DoS) の対象範囲だけを修正版へ上げる
   "minimatch@>=10.0.0 <=11.0.7": 11.0.11
